@@ -1,0 +1,92 @@
+/* Header and view toggle for app.py. Streamlit's markup is not a public
+   API, so these selectors may need a touch-up after a Streamlit upgrade;
+   if they stop matching, the toggle still works, it just loses the slide. */
+
+/* ---- Header, pinned inside Streamlit's own top bar ---------------------- */
+
+/* Streamlit's bar spans the main area and holds Deploy and the menu on the
+   right. Our header sits above its left part. `left` is deliberately not
+   set: a fixed element keeps its normal-flow horizontal position, i.e. the
+   left edge of the page content, so it follows the sidebar opening and
+   closing. */
+.st-key-appheader {
+    position: fixed;
+    top: 0;
+    z-index: 1000000;
+    height: 60px;
+    width: max-content;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.25rem;
+}
+
+header[data-testid="stHeader"] {
+    border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.st-key-appheader .app-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+/* ---- View toggle with a sliding highlight -------------------------------- */
+
+/* Track */
+.st-key-view [data-testid="stButtonGroup"] > div {
+    position: relative;
+    display: flex;
+    padding: 3px;
+    border-radius: 11px;
+    background: rgba(128, 128, 128, 0.15);
+}
+
+/* Highlight: one pill, moved with a transform, so it slides between tabs.
+   The three buttons are equal width, so a third of the track is one tab. */
+.st-key-view [data-testid="stButtonGroup"] > div::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / 3);
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: rgba(255, 75, 75, 0.14);
+    border: 1px solid #ff4b4b;
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.st-key-view [data-testid="stButtonGroup"] > div:has(
+    > button:nth-of-type(2):is([aria-checked="true"], [aria-pressed="true"])
+)::before {
+    transform: translateX(100%);
+}
+
+.st-key-view [data-testid="stButtonGroup"] > div:has(
+    > button:nth-of-type(3):is([aria-checked="true"], [aria-pressed="true"])
+)::before {
+    transform: translateX(200%);
+}
+
+/* Buttons sit above the highlight, with no look of their own */
+.st-key-view [data-testid="stButtonGroup"] button {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    min-width: 9.5rem;
+    justify-content: center;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+.st-key-view [data-testid="stButtonGroup"] button:is(
+    [aria-checked="true"], [aria-pressed="true"]
+) {
+    color: #ff4b4b;
+    font-weight: 600;
+}
