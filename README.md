@@ -24,6 +24,8 @@ streamlit run app.py
 
 This opens the dashboard in your browser. Streamlit runs a small local server behind the command, so there is nothing else to set up.
 
+All distances are in millimeters.
+
 ## Plot Meshes
 
 The script `plot_mesh.py` visualizes the meshes which are used to compute the expected score and optimal aim-points. Run it via
@@ -45,5 +47,3 @@ python plot_mesh.py
 | `src/plotting.py` | Plotly figures |
 | `plot_mesh.py` | Visualize the aim-point mesh used by `ExpectedScoreCalculator` |
 | `requirements.txt` | Python dependencies |
-
-All distances are in millimeters.
