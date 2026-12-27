@@ -1,6 +1,6 @@
 # Darts Aim Analysis
 
-An interactive dashboard for finding the aim point that maximizes your expected dart score, given how your throws are distributed.
+An interactive dashboard for finding the aim point that maximizes your expected dart score, given how your throws are distributed. This repository was created as part of a blog post: [Where to Aim in Darts](https://erickeilty.com/blog/where-to-aim-in-darts/).
 
 Your throws are modeled as a 2D Gaussian centered on the aim point. The app convolves that distribution with the dartboard's score map (via FFT), then reports the aim point with the highest expected score.
 
